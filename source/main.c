@@ -89,8 +89,6 @@ uint64_t get_kernel_size(uint64_t kernel_base) {
 }
 
 int kpayload(struct thread *td) {
-    kernel_base = (uint64_t)((uint8_t *)__readmsr(0xC0000082) - 0x1C0);
-    printf_debug("Kernel base address: 0x%lx\n", kernel_base); // Print kernel base for debugging
 
     struct ucred *cred = td->td_proc->p_ucred;
 
