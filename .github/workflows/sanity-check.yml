@@ -16,27 +16,29 @@ jobs:
     steps:
       -
         name: "Checkout"
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       -
         name: "Setup Environment"
         run: |
-          git clone https://github.com/Scene-Collective/ps4-payload-sdk ~/ps4-payload-sdk && cd "$_"
-          chmod +x install.sh
-          sudo ./install.sh
+          git clone --depth 1 https://github.com/Scene-Collective/ps4-payload-sdk ~/ps4-payload-sdk
+          cd ~/ps4-payload-sdk
+          sudo bash ./install.sh
       -
         name: "Build Payload"
         run: |
-          export PS4SDK=/opt/ps4sdk
+          export PS4SDK=/lib/ps4-payload-sdk
           make
       -
         name: "Upload Binary Artifact"
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         with:
+          name: binary
           path: ./*.bin
           if-no-files-found: error
       -
         name: "Upload Map Artifact"
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         with:
+          name: map
           path: ./*.map
           if-no-files-found: error
